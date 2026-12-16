@@ -1,12 +1,255 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mon site</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Annales socle P1 corrigées</title>
+<meta name="claude:search" content="Entraînement interactif aux annales du socle de première année de santé (PASS/LAS) : anatomie, biochimie, biologie cellulaire, chimie et sciences humaines, de 2021 à 2024. On coche ses réponses à chaque QCM, on valide, puis la correction détaillée et un rappel de cours s'affichent. Style banque de QCM type conférence, avec suivi de progression.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0d1f17,#e8f3ec);--mut:light-dark(#53645b,#9fb3a8);
+--em:#00a86b;--emd:light-dark(#00704a,#3fd69b);--pk:light-dark(#ffd6e0,#4a1d2a);--pkd:light-dark(#b3264e,#ff9ab5);
+--card:light-dark(#f3f7f5,#0b2219);--line:light-dark(#d5e2db,#1c3a2d);
+--ok:light-dark(#d8f5e8,#0f3a27);--okb:#00a86b;--ko:light-dark(#ffe1e6,#3d1420);--kob:#d63a62;--miss:light-dark(#fff2cc,#3a3010);--missb:#c99a00}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+header{background:var(--em);color:#04140d}
+header .wrap{display:flex;gap:14px;align-items:center;justify-content:space-between;padding-block:14px;flex-wrap:wrap}
+header b{font-weight:800;font-size:20px;letter-spacing:-.01em}
+header button{background:#04140d;color:#fff;border:0;border-radius:10px;padding:10px 14px;min-height:44px}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0;border-bottom:1px solid var(--line)}
+.hero>div{padding:34px 22px}
+.hero h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 14px;font-weight:800;letter-spacing:-.02em}
+.hero p{margin:0;color:var(--mut);max-width:60ch}
+.stats{background:var(--pk);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-content:center}
+.stats div b{display:block;font-size:38px;font-weight:800;line-height:1;color:var(--pkd)}
+.stats div span{font-size:14px}
+@media(max-width:720px){.hero{grid-template-columns:1fr}}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:18px 0 6px}
+.tabs button{flex:none;border:2px solid var(--line);background:transparent;border-radius:999px;padding:9px 16px;min-height:44px;font-weight:600}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;padding:12px 0 40px}
+.ann{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:start;display:flex;flex-direction:column;gap:6px}
+.ann:hover{border-color:var(--em)}
+.ann small{color:var(--mut)}
+.ann .t{font-size:20px;font-weight:800}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--em)}
+.mix{background:var(--ink);color:var(--bg);border:0}
+.mix small{color:inherit;opacity:.75}
+/* quiz */
+.qtop{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 0 8px}
+.qtop h2{margin:0;font-size:clamp(18px,4.5vw,22px);font-weight:800;flex:1 1 260px;order:2}.qtop .back{order:1}.qtop .res{order:3}
+.back{border:2px solid var(--line);background:transparent;border-radius:10px;padding:8px 14px;min-height:44px}
+.dots{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:12px}
+.dots button{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-size:13px;padding:0}
+.dots button.cur{outline:2px solid var(--ink)}
+.dots .g{background:var(--okb);color:#fff;border-color:var(--okb)}
+.dots .m{background:var(--missb);color:#fff;border-color:var(--missb)}
+.dots .b{background:var(--kob);color:#fff;border-color:var(--kob)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:16px}
+.q .meta{font-size:14px;color:var(--mut);margin-bottom:6px}
+.q .stem{font-size:18px;font-weight:600;margin:0 0 14px}
+.q img{max-width:min(100%,720px);height:auto;border-radius:10px;background:#fff;display:block;margin:0 0 14px;border:1px solid var(--line)}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:start;border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+.opt .L{flex:none;width:28px;height:28px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:14px}
+.opt[aria-pressed=true]{border-color:var(--ink)}
+.opt[aria-pressed=true] .L{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.opt.ok{background:var(--ok);border-color:var(--okb)}
+.opt.ko{background:var(--ko);border-color:var(--kob)}
+.opt.ms{background:var(--miss);border-color:var(--missb)}
+.opt .ex{display:block;font-size:14.5px;color:var(--ink);margin-top:4px;opacity:.9}
+.opt .tag{font-size:12px;font-weight:800;margin-inline-start:6px}
+.letters .opts{grid-template-columns:repeat(5,minmax(0,1fr))}
+.letters .opt{justify-content:center;flex-direction:column;align-items:center;text-align:center}
+.letters .ex{text-align:start}
+.letters.done .opts{grid-template-columns:1fr}.letters.done .opt{flex-direction:row;align-items:flex-start;text-align:start}
+.act{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.btn{border:0;border-radius:12px;padding:12px 20px;min-height:48px;font-weight:800;background:var(--em);color:#04140d}
+.btn.sec{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.res{font-weight:800;font-size:18px}
+.res.g{color:var(--emd)}.res.b{color:var(--pkd)}
+.ansline{margin-top:14px;font-size:16px}
+.note{margin-top:14px;background:var(--miss);border-inline-start:5px solid var(--missb);padding:12px 14px;border-radius:10px;font-size:15px}
+.fiche{margin-top:14px;background:var(--bg);border:2px solid var(--em);border-radius:14px;padding:4px 16px}
+.fiche summary{cursor:pointer;font-weight:800;padding:10px 0;color:var(--emd);min-height:44px}
+.fiche ul{padding-inline-start:20px;margin:4px 0 12px}.fiche li{margin-bottom:6px;font-size:15px}
+textarea{width:100%;font:inherit;font-size:16px;border:2px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink);min-height:48px}
+.part{margin-bottom:14px}.part p{margin:0 0 6px;font-weight:600}
+.exp{background:var(--ok);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:15px}
+.vf{display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);padding:12px;border-radius:10px}
+.vf .tx{flex:1 1 260px}
+.vf button{border:2px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 14px;min-height:44px;font-weight:700}
+.vf button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.vf.ok{background:var(--ok)}.vf.ko{background:var(--ko)}
+.vf .ex{flex-basis:100%;font-size:14.5px}
+.annul{display:inline-block;background:var(--pk);color:var(--pkd);font-weight:800;font-size:13px;border-radius:6px;padding:2px 8px;margin-inline-start:8px}
+footer{color:var(--mut);font-size:13.5px;padding:24px 0 40px;border-top:1px solid var(--line);margin-top:20px}
+.hidden{display:none!important}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13.5px;color:var(--mut);margin:-4px 0 12px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-inline-end:5px}
+@media(prefers-reduced-motion:no-preference){.opt,.ann{transition:border-color .15s,background .15s}}
+</style>
 </head>
 <body>
-  <h1>Bienvenue sur mon site !</h1>
-  <p>Ceci est ma première page sur GitHub Pages.</p>
+<header><div class="wrap"><b>Annales socle · P1</b><button id="home" type="button">Toutes les annales</button></div></header>
+
+<main>
+<section id="vHome">
+  <div class="hero">
+    <div>
+      <h1>Toutes les annales du socle, corrigées et expliquées</h1>
+      <p>Coche tes réponses, valide : chaque proposition se colore, la justification du tutorat s'affiche, avec un rappel tiré des cours du drive quand il y en a un. Les corrections erronées repérées en relisant les cours sont signalées en jaune.</p>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+  <div class="wrap">
+    <div class="tabs" id="tabs" role="toolbar" aria-label="Matières"></div>
+    <div class="grid" id="list"></div>
+  </div>
+</section>
+
+<section id="vQuiz" class="hidden">
+  <div class="wrap">
+    <div class="qtop"><button class="back" id="back" type="button">← Retour</button><h2 id="qtitle"></h2><span id="qscore" class="res"></span></div>
+    <div class="legend"><span><i style="background:var(--okb)"></i>juste</span><span><i style="background:var(--missb)"></i>partiel</span><span><i style="background:var(--kob)"></i>faux</span></div>
+    <div class="dots" id="dots"></div>
+    <div id="qbox"></div>
+  </div>
+</section>
+</main>
+
+<div class="wrap"><footer>Sources : dossier « P1 2024-2025 › S1 › Annales » (sujets et corrections du tutorat) et « S1 › Socle » (cours d'anatomie et de biochimie). Les rappels de cours d'anatomie et de biochimie résument ces cours ; la chimie, la biologie cellulaire et les SHS n'ont pas de cours dans ce dossier. Ta progression est gardée dans ce navigateur.</footer></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// texts in data.json are written by us (fiches/notes contain markup on purpose)
+const html=s=>String(s??'');
+let D=[],mat='Toutes',cur=null,qi=0,store={};
+try{store=JSON.parse(localStorage.getItem('annales-socle')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('annales-socle',JSON.stringify(store))}catch(e){}};
+const key=(a,q)=>a+'|'+q;
+const MATS=['Toutes','Anatomie','Biochimie','Biologie cellulaire','Chimie','SHS'];
+
+function grade(q,sel){ // returns 'g','m','b'
+  if(q.type!=='qcm')return sel;
+  const a=new Set(q.ans.split('')),s=new Set(sel);let bad=0;
+  for(const k of Object.keys(q.props)){if(a.has(k)!==s.has(k))bad++}
+  return bad===0?'g':bad===1?'m':'b';
+}
+function prog(a){const n=a.qs.length;let d=0,g=0;for(const q of a.qs){const r=store[key(a.id,q.n)];if(r){d++;if(r.g==='g')g++}}return{n,d,g}}
+
+function renderHome(){
+  const all=D.flatMap(a=>a.qs);let done=0,good=0;
+  for(const a of D){const p=prog(a);done+=p.d;good+=p.g}
+  $('stats').innerHTML=[[D.length,'annales'],[all.length,'questions'],[done,'déjà faites'],[done?Math.round(100*good/done)+' %':'—','de questions parfaites']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+  $('tabs').innerHTML=MATS.map(m=>`<button type="button" aria-pressed="${m===mat}" data-m="${m}">${m}</button>`).join('');
+  const L=D.filter(a=>mat==='Toutes'||a.mat===mat);
+  const mixes=(mat==='Toutes'?MATS.slice(1):[mat]).map(m=>{const n=D.filter(a=>a.mat===m).reduce((s,a)=>s+a.qs.length,0);return `<button class="ann mix" type="button" data-mix="${m}"><small>Entraînement aléatoire</small><span class="t">${m}</span><small>20 questions tirées parmi ${n}</small></button>`});
+  $('list').innerHTML=L.map(a=>{const p=prog(a);return `<button class="ann" type="button" data-a="${a.id}"><small>${a.ue} · ${a.mat}</small><span class="t">${a.year}</span><small>${a.fil?a.fil+' · ':''}${p.n} questions · ${p.d} faites${p.d?' · '+p.g+' parfaites':''}</small><span class="bar"><i style="width:${100*p.d/p.n}%"></i></span></button>`}).join('')+mixes.join('');
+}
+function open(id,list){
+  if(list){cur={id:'mix',title:'Aléatoire · '+list.m,qs:list.qs}}else{const a=D.find(x=>x.id===id);if(!a)return renderHomeView();cur={id:a.id,title:`${a.mat} · ${a.year}${a.fil?' · '+a.fil:''}`,qs:a.qs.map(q=>({...q,aid:a.id,src:''}))}}
+  qi=0;$('vHome').classList.add('hidden');$('vQuiz').classList.remove('hidden');$('qtitle').textContent=cur.title;
+  if(!list&&location.hash!=='#'+id)history.replaceState(null,'','#'+id);
+  showQ();scrollTo(0,0);
+}
+function renderHomeView(){cur=null;$('vQuiz').classList.add('hidden');$('vHome').classList.remove('hidden');if(location.hash)history.replaceState(null,'',location.pathname+location.search);renderHome()}
+
+function dots(){
+  $('dots').innerHTML=cur.qs.map((q,i)=>{const r=store[key(q.aid,q.n)];return `<button type="button" data-i="${i}" class="${i===qi?'cur ':''}${r?r.g:''}" aria-label="Question ${i+1}">${i+1}</button>`}).join('');
+  const rs=cur.qs.map(q=>store[key(q.aid,q.n)]).filter(Boolean);
+  $('qscore').textContent=rs.length?`${rs.filter(r=>r.g==='g').length}/${rs.length} parfaites`:'';
+}
+let sel=new Set(),validated=false;
+function showQ(){
+  const q=cur.qs[qi];const r=store[key(q.aid,q.n)];
+  sel=new Set(r&&r.s&&q.type==='qcm'?r.s.split(''):[]);validated=false;
+  dots();draw(q,r&&q.type==='qcm'?false:false);
+}
+function draw(q){
+  const src=q.src?`<div class="meta">${esc(q.src)}</div>`:'';
+  const ann=q.annulee?'<span class="annul">annulée au concours</span>':'';
+  let body='';
+  if(q.type==='qcm'){
+    const letters=q.img&&Object.values(q.props).every(v=>!v);
+    body=`<div class="${letters?'letters':''}${validated&&letters?' done':''}" id="optw"><div class="opts">${Object.entries(q.props).map(([k,v])=>{
+      let cls='',ex='',tag='';
+      if(validated){const t=q.ans.includes(k),s=sel.has(k);cls=t&&s?'ok':(!t&&!s?'':(t?'ms':'ko'));
+        tag=t?'<span class="tag" style="color:var(--emd)">VRAI</span>':'<span class="tag" style="color:var(--pkd)">FAUX</span>';
+        const e=(q.expl||{})[k];if(e&&!/^(vrai|faux)\.?:?$/i.test(e.trim()))ex=`<span class="ex">${esc(e)}</span>`}
+      return `<button type="button" class="opt ${cls}" data-k="${k}" aria-pressed="${sel.has(k)}" ${validated?'disabled':''}><span class="L">${k}</span><span>${letters&&!validated?'':esc(v)}${tag}${ex}</span></button>`}).join('')}</div></div>`;
+    if(validated){
+      const g=grade(q,[...sel]);
+      body+=`<div class="ansline"><span class="res ${g==='g'?'g':'b'}">${g==='g'?'Parfait !':g==='m'?'Une erreur (concordance partielle)':'Plusieurs erreurs'}</span> — réponse attendue : <b>${esc(q.ans)}</b>${sel.size?` · tu as coché <b>${esc([...sel].sort().join(''))}</b>`:' · tu n\'as rien coché'}</div>`;
+      if(q.extra)body+=`<div class="exp">${esc(q.extra)}</div>`;
+    }
+  }else if(q.type==='qroc'){
+    body=q.parts.map((p,i)=>`<div class="part">${p.q?`<p>${esc(p.q)}</p>`:''}<textarea id="r${q.aid}-${q.n}-${i}" rows="1" placeholder="Ta réponse" ${validated?'readonly':''}></textarea>${validated?`<div class="exp"><b>Réponse : ${esc(p.a)}</b>${p.e?'<br>'+esc(p.e):''}</div>`:''}</div>`).join('');
+    if(validated)body+=`<div class="act"><span>Tu avais juste ?</span><button class="btn sec" data-self="g" type="button">Oui</button><button class="btn sec" data-self="m" type="button">En partie</button><button class="btn sec" data-self="b" type="button">Non</button></div>`;
+  }else if(q.type==='vf'){
+    body=q.items.map((it,i)=>{const s=sel.has('v'+i)?'v':sel.has('f'+i)?'f':'';let cls='';if(validated)cls=(s==='v')===it.v&&s?'ok':'ko';
+      return `<div class="vf ${cls}"><span class="tx">${esc(it.t)}</span><button type="button" data-vf="v${i}" aria-pressed="${s==='v'}" ${validated?'disabled':''}>Vrai</button><button type="button" data-vf="f${i}" aria-pressed="${s==='f'}" ${validated?'disabled':''}>Faux</button>${validated?`<span class="ex"><b>${it.v?'VRAI':'FAUX'}</b>${it.e?' — '+esc(it.e):''}</span>`:''}</div>`}).join('');
+  }
+  let after='';
+  if(validated){
+    if(q.note)after+=`<div class="note"><b>⚠ À propos de la correction :</b> ${html(q.note)}</div>`;
+    if(q.fiche)after+=`<details class="fiche" open><summary>Rappel de cours — ${esc(q.fiche.t)}</summary>${html(q.fiche.h)}</details>`;
+  }
+  $('qbox').innerHTML=`<article class="q">${src}<div class="meta">Question ${qi+1} / ${cur.qs.length} · n° ${q.n} du sujet${q.single?' · une seule réponse':''}${ann}</div><p class="stem">${esc(q.stem)}</p>${q.img?`<img src="${esc(q.img)}" alt="Énoncé illustré de la question ${q.n}">`:''}${body}${after}
+  <div class="act">${validated?'':`<button class="btn" id="val" type="button">Valider ma réponse</button>`}<button class="btn sec" id="prev" type="button" ${qi?'':'disabled'}>← Précédente</button><button class="btn ${validated?'':'sec'}" id="next" type="button">${qi<cur.qs.length-1?'Suivante →':'Terminer'}</button></div></article>`;
+}
+function validate(){
+  const q=cur.qs[qi];validated=true;
+  let g;
+  if(q.type==='qcm')g=grade(q,[...sel]);
+  else if(q.type==='vf'){let bad=q.items.filter((it,i)=>!(sel.has(it.v?'v'+i:'f'+i))).length;g=bad===0?'g':bad===1?'m':'b'}
+  else g=null;
+  if(g){store[key(q.aid,q.n)]={g,s:[...sel].join(''),t:Date.now()};save()}
+  const vals=q.type==='qroc'?q.parts.map((p,i)=>$(`r${q.aid}-${q.n}-${i}`)?.value||''):null;
+  draw(q);if(vals)vals.forEach((v,i)=>{const t=$(`r${q.aid}-${q.n}-${i}`);if(t)t.value=v});
+  dots();
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='home'||b.id==='back')return renderHomeView();
+  if(b.dataset.m){mat=b.dataset.m;return renderHome()}
+  if(b.dataset.a)return open(b.dataset.a);
+  if(b.dataset.mix){const m=b.dataset.mix;const pool=D.filter(a=>a.mat===m).flatMap(a=>a.qs.map(q=>({...q,aid:a.id,src:`${a.mat} · ${a.year}${a.fil?' · '+a.fil:''}`})));
+    for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+    return open(null,{m,qs:pool.slice(0,20)})}
+  if(!cur)return;
+  const q=cur.qs[qi];
+  if(b.dataset.k&&!validated){const k=b.dataset.k;if(q.single){sel=new Set(sel.has(k)?[]:[k])}else{sel.has(k)?sel.delete(k):sel.add(k)}
+    document.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-pressed',sel.has(o.dataset.k)));return}
+  if(b.dataset.vf&&!validated){const i=b.dataset.vf.slice(1);sel.delete('v'+i);sel.delete('f'+i);sel.add(b.dataset.vf);draw(q);return}
+  if(b.dataset.self){store[key(q.aid,q.n)]={g:b.dataset.self,t:Date.now()};save();dots();b.parentElement.innerHTML='<span>Noté, merci !</span>';return}
+  if(b.dataset.i!==undefined){qi=+b.dataset.i;showQ();return}
+  if(b.id==='val')return validate();
+  if(b.id==='prev'&&qi>0){qi--;showQ();scrollTo(0,0);return}
+  if(b.id==='next'){if(qi<cur.qs.length-1){qi++;showQ();$('vQuiz').scrollIntoView()}else renderHomeView();return}
+});
+document.addEventListener('keydown',e=>{
+  if(!cur||e.target.tagName==='TEXTAREA')return;
+  const k=e.key.toUpperCase();
+  if(/^[A-F]$/.test(k)){const o=document.querySelector(`.opt[data-k="${k}"]`);if(o&&!o.disabled)o.click()}
+  else if(e.key==='Enter'){e.preventDefault();(document.getElementById('val')||document.getElementById('next'))?.click()}
+  else if(e.key==='ArrowRight')$('next')?.click();else if(e.key==='ArrowLeft')$('prev')?.click();
+});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h)open(h);else renderHomeView()});
+$('list').innerHTML='<p>Chargement des annales…</p>';
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;const h=location.hash.slice(1);if(h&&D.some(a=>a.id===h))open(h);else renderHome()}).catch(()=>{$('list').innerHTML='<p>Impossible de charger les questions.</p>'});
+}
+</script>
 </body>
 </html>
